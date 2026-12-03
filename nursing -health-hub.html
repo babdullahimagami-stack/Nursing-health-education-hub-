@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nursing Health Education Hub</title>
+<style>
+:root{--g:#1b7a4b;--g2:#145c38;--gl:#e8f5ee;--bg:#f6faf8;--card:#fff;--t:#16251d;--m:#5b6f64;--b:#d9e6df;--w:#b54708;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g:#4cc38a;--g2:#2f9b68;--gl:#17332a;--bg:#0f1a15;--card:#16241d;--t:#e8f3ed;--m:#9bb3a6;--b:#27392f;--w:#f79c4a;color-scheme:dark}}
+:root[data-theme="dark"]{--g:#4cc38a;--g2:#2f9b68;--gl:#17332a;--bg:#0f1a15;--card:#16241d;--t:#e8f3ed;--m:#9bb3a6;--b:#27392f;--w:#f79c4a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:70px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--b);display:flex;align-items:center;gap:8px;padding:10px 14px}
+.logo{font-weight:700;color:var(--g);flex:1;font-size:1.05rem}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--b);background:var(--card);color:var(--t);padding:9px 14px;border-radius:10px;min-height:42px}
+.pri{background:var(--g);border-color:var(--g);color:#fff;font-weight:600}.pri:hover{background:var(--g2)}
+.lang button{padding:6px 10px;min-height:36px}.lang .on{background:var(--g);color:#fff;border-color:var(--g)}
+nav.top{display:none;gap:4px}nav.top a{padding:8px 12px;border-radius:8px;color:var(--t);text-decoration:none}nav.top a.on{background:var(--gl);color:var(--g);font-weight:600}
+nav.bot{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--b);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav.bot a{flex:1;text-align:center;padding:8px 2px;font-size:.7rem;color:var(--m);text-decoration:none}nav.bot a b{display:block;font-size:1.2rem}nav.bot a.on{color:var(--g);font-weight:700}
+main{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.2rem;margin:1.2em 0 .5em}
+.hero{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;border-radius:16px;padding:22px}
+.hero p{opacity:.95;margin:.4em 0 1em}.hero .btn{background:#fff;color:#145c38;border:0;font-weight:700}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--b);border-radius:14px;padding:14px}
+.card h3{margin:.2em 0;font-size:1rem}.card p{color:var(--m);margin:.3em 0;font-size:.92rem}
+.ic{font-size:1.8rem}.tag{display:inline-block;background:var(--gl);color:var(--g);font-size:.75rem;padding:2px 8px;border-radius:20px;font-weight:600}
+.tag.p{background:#fff4e0;color:var(--w)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat b{font-size:1.5rem;color:var(--g);display:block}
+.bar{height:8px;background:var(--gl);border-radius:6px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--g)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.chips button{white-space:nowrap}.chips .on{background:var(--g);color:#fff;border-color:var(--g)}
+input,select,textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--b);border-radius:10px;background:var(--card);color:var(--t);margin:4px 0 10px}
+label{font-size:.88rem;color:var(--m)}
+.note{background:#fff4e0;color:#7a3a00;border-radius:10px;padding:10px 12px;font-size:.85rem}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .note{background:#3a2a12;color:#f5c58f}}
+.chat{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:8px;background:var(--gl);border-radius:12px}
+.msg{max-width:85%;padding:9px 12px;border-radius:12px;background:var(--card)}.msg.u{align-self:flex-end;background:var(--g);color:#fff}
+.row{display:flex;gap:8px}.row>*{margin:0}.row input{flex:1}
+.price{font-size:1.8rem;font-weight:700;color:var(--g)}ul.f{padding-left:18px;color:var(--m);font-size:.92rem}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--b);white-space:nowrap}
+.sw{border:2px solid var(--g)}.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}.modal .card{max-width:380px;width:100%}
+.play{background:var(--gl);border-radius:10px;height:110px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;color:var(--g)}
+@media(min-width:760px){nav.bot{display:none}nav.top{display:flex}body{padding-bottom:0}.stats{grid-template-columns:repeat(4,1fr)}.logo{flex:0 0 auto;margin-right:12px}header{padding:10px 24px}header .sp{flex:1}}
+</style></head><body>
+<header><div class="logo">🌿 <span id="brand"></span></div><nav class="top" id="ntop"></nav><span class="sp"></span>
+<div class="lang"><button id="le">EN</button><button id="lh">HA</button></div><button id="who" class="pri"></button></header>
+<main id="app"></main><nav class="bot" id="nbot"></nav><div id="mod"></div>
+<script>
+const L={en:{brand:"Nursing Health Education Hub",home:"Home",courses:"Courses",media:"Media",assistant:"Assistant",plans:"Plans",admin:"Admin",login:"Log in",out:"Log out",
+hero:"Trusted health education in Hausa and English",herop:"Learn practical, evidence-based health knowledge for families, communities and nursing students.",start:"Start learning",
+dash:"Your dashboard",hi:"Welcome",enrolled:"Courses in progress",done:"Lessons completed",streak:"Day streak",plan:"Plan",cats:"Learning areas",all:"All",
+lessons:"lessons",free:"Free",prem:"Premium",open:"Open course",video:"Video lessons",audio:"Audio lessons",
+ask:"Ask a health education question…",send:"Send",disc:"This assistant gives general health education only. It cannot diagnose diseases or recommend medicines. In an emergency, go to the nearest hospital or call your local emergency number.",
+refuse:"I’m not able to diagnose conditions or advise on medicines or doses. Please see a doctor, nurse or pharmacist. I can share general education on this topic instead.",
+gen:"Thanks for your question. I can explain general health topics such as nutrition, hygiene, first aid, pregnancy care, diabetes and blood pressure. Try one of those.",
+month:"/ month",year:"/ year",choose:"Choose plan",current:"Current plan",pay:"Pay securely",payn:"Payment via Paystack or Flutterwave (cards, bank transfer, USSD). Demo only: no real charge.",
+name:"Full name",email:"Email",pass:"Password",reg:"Create account",haveno:"New here? Register",privacy:"We protect your personal information and never sell it.",
+users:"Users",rev:"Revenue",pub:"Published",draft:"Draft",status:"Status",add:"Add course",review:"Reviewed by",signed:"Logged in as",prog:"Progress",
+rev2:"Content reviewed by qualified health professionals (placeholder for demo).",pf:"Premium features",cancel:"Close",role:"Role",toggle:"Toggle",t:"Title"},
+ha:{brand:"Cibiyar Ilimin Kiwon Lafiya ta Aikin Jinya",home:"Gida",courses:"Darussa",media:"Bidiyo",assistant:"Mataimaki",plans:"Tsare-tsare",admin:"Gudanarwa",
+hero:"Ingantaccen ilimin kiwon lafiya da Hausa da Turanci",herop:"Koyi ilimin lafiya mai tushe ga iyalai, al’ummomi da daliban aikin jinya.",start:"Fara koyo",
+dash:"Shafinka",hi:"Barka da zuwa",enrolled:"Darussan da ake yi",done:"Darussan da aka kammala",streak:"Kwanakin jere",plan:"Tsari",cats:"Fannonin koyo",all:"Duka",
+lessons:"darussa",free:"Kyauta",prem:"Na Musamman",open:"Bude darasi",video:"Darussan bidiyo",audio:"Darussan sauti",
+ask:"Yi tambayar ilimin lafiya…",send:"Aika",disc:"Wannan mataimaki yana ba da ilimin lafiya na gaba daya ne kawai. Ba zai gano cuta ko ba da shawarar magani ba. Idan akwai gaggawa, je asibiti mafi kusa.",
+refuse:"Ba zan iya gano cuta ko bayar da shawarar magani ko adadin sha ba. Don Allah ka ga likita, ma’aikaciyar jinya ko mai magani. Zan iya ba da ilimi na gaba daya kan wannan batu.",
+gen:"Na gode da tambayarka. Zan iya bayani kan abinci, tsafta, taimakon gaggawa, kulawar ciki, ciwon suga da hawan jini. Gwada daya daga cikinsu.",
+month:"/ wata",year:"/ shekara",choose:"Zabi tsari",current:"Tsarin yanzu",pay:"Biya cikin aminci",payn:"Biya ta Paystack ko Flutterwave (kati, canja banki, USSD). Gwaji ne kawai: babu cire kudi.",
+name:"Cikakken suna",email:"Imel",pass:"Kalmar sirri",reg:"Bude asusu",haveno:"Sabon shiga? Yi rajista",privacy:"Muna kare bayanan sirrinka kuma ba ma sayarwa.",
+users:"Masu amfani",rev:"Kudin shiga",pub:"An wallafa",draft:"Daftari",status:"Matsayi",add:"Kara darasi",review:"Likitoci sun duba",signed:"An shiga a matsayin",prog:"Ci gaba",
+rev2:"Kwararrun lafiya ne ke duba abun ciki (misali na gwaji).",pf:"Fa’idodin Na Musamman",cancel:"Rufe",role:"Matsayi",toggle:"Canja",t:"Take"}};
+const C={mch:["🤰","Maternal & Child Health","Lafiyar Uwa da Yaro"],nut:["🥗","Nutrition","Abinci Mai Gina Jiki"],fa:["🩹","First Aid","Taimakon Gaggawa"],dm:["🩺","Diabetes & Hypertension","Ciwon Suga da Hawan Jini"],prev:["🧼","Prevention & Hygiene","Kariya da Tsafta"],ns:["🎓","Nursing Students","Daliban Aikin Jinya"]};
+let D=[
+["mch","Antenatal Care Basics","Muhimman Abubuwan Kulawar Ciki","Why antenatal visits matter, danger signs in pregnancy and preparing for birth.","Dalilin ziyarar asibiti lokacin ciki, alamun hatsari da shirin haihuwa.",8,0,1,"Hajiya A. Musa, RN/RM"],
+["mch","Breastfeeding & Newborn Care","Shayarwa da Kula da Jariri","Exclusive breastfeeding for six months, cord care and immunisation schedule.","Shayarwa zalla na wata shida, kula da cibiya da jadawalin rigakafi.",6,0,1,"Dr. S. Bello, Paediatrics"],
+["nut","Balanced Local Diets","Abinci Mai Gina Jiki na Gida","Building healthy meals from local foods: grains, beans, vegetables and fruit.","Hada abinci mai gina jiki daga kayan gida: hatsi, wake, kayan lambu da ’ya’yan itace.",5,0,1,"N. Yusuf, Dietitian"],
+["nut","Child Nutrition & Malnutrition Prevention","Abincin Yara da Hana Tamowa","Complementary feeding from six months and spotting poor growth early.","Abincin kari daga wata shida da gane rashin girma da wuri.",7,1,1,"N. Yusuf, Dietitian"],
+["fa","First Aid for Burns, Cuts & Choking","Taimakon Gaggawa: Kuna, Yanka da Shakewa","Safe first response steps until professional help arrives.","Matakan taimako lafiya kafin kwararru su isa.",6,0,1,"Nurse I. Danjuma"],
+["dm","Living with Diabetes","Rayuwa da Ciwon Suga","Healthy eating, activity, foot care and why regular check-ups matter.","Cin abinci mai kyau, motsa jiki, kula da kafa da muhimmancin duba lafiya.",9,0,1,"Dr. M. Garba, Physician"],
+["dm","Understanding Blood Pressure","Fahimtar Hawan Jini","Lifestyle habits that support healthy blood pressure and when to see a clinic.","Dabi’un rayuwa masu taimakawa jini da lokacin zuwa asibiti.",7,1,1,"Dr. M. Garba, Physician"],
+["prev","Handwashing & Home Hygiene","Wanke Hannu da Tsaftar Gida","Handwashing steps, safe water and food hygiene to prevent diarrhoea.","Matakan wanke hannu, ruwa mai tsabta da tsaftar abinci.",4,0,1,"Nurse F. Abubakar"],
+["prev","Malaria & Cholera Prevention","Kariya daga Zazzabin Cizon Sauro da Kwalara","Nets, clean water, sanitation and early care-seeking.","Gidan sauro, ruwa mai tsabta, tsafta da zuwa asibiti da wuri.",6,1,0,"Dr. S. Bello"],
+["ns","Fundamentals of Nursing Practice","Tushen Aikin Jinya","Patient assessment, infection control, documentation and ethics.","Tantance mara lafiya, hana yaduwar cuta, rubuce-rubuce da da’a.",12,1,1,"Prof. K. Lawal, Nursing"],
+["ns","Exam Prep: Pharmacology Basics","Shirin Jarrabawa: Ilimin Magunguna","Revision notes and practice questions for nursing council exams.","Bayanin sake karatu da tambayoyin jarrabawa.",10,1,1,"Prof. K. Lawal, Nursing"]
+].map((a,i)=>({id:i,c:a[0],te:a[1],th:a[2],de:a[3],dh:a[4],n:a[5],p:a[6],pub:a[7],rv:a[8],pr:[60,25,0,0,100,40,0,80,0,10,0][i]||0}));
+let U=[["Aisha Musa","aisha@mail.ng","Free","Learner"],["Ibrahim Sani","ibrahim@mail.ng","Premium","Nursing student"],["Zainab Bala","zainab@mail.ng","Free","Learner"],["Dr. M. Garba","garba@clinic.ng","Premium","Reviewer"]];
+let S={lang:"en",view:"home",cat:"all",user:null,chat:[]};
+const t=k=>L[S.lang][k]||k,$=s=>document.querySelector(s);
+const nav=[["home","🏠"],["courses","📚"],["media","🎧"],["assistant","💬"],["plans","⭐"]];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function card(c){const ct=C[c.c];return `<div class="card"><div class="ic">${ct[0]}</div><span class="tag${c.p?" p":""}">${c.p?"★ "+t("prem"):t("free")}</span><h3>${S.lang=="en"?c.te:c.th}</h3><p>${S.lang=="en"?c.de:c.dh}</p><p>${c.n} ${t("lessons")} · ${t("review")}: ${esc(c.rv)}</p>${c.pr?`<div class="bar"><i style="width:${c.pr}%"></i></div>`:""}<p><button class="pri" data-open="${c.id}">${t("open")}</button></p></div>`}
+const V={
+home(){const p=D.filter(c=>c.pr&&c.pub).slice(0,3);return `<div class="hero"><h1>${t("hero")}</h1><p>${t("herop")}</p><a class="btn" href="#courses">${t("start")} →</a></div>
+<h2>${t("dash")}</h2><div class="stats"><div class="card stat"><b>3</b>${t("enrolled")}</div><div class="card stat"><b>24</b>${t("done")}</div><div class="card stat"><b>5🔥</b>${t("streak")}</div><div class="card stat"><b>${S.user?S.user.plan:t("free")}</b>${t("plan")}</div></div>
+<h2>${t("prog")}</h2><div class="grid">${p.map(card).join("")}</div>
+<h2>${t("cats")}</h2><div class="grid">${Object.entries(C).map(([k,v])=>`<div class="card"><div class="ic">${v[0]}</div><h3>${S.lang=="en"?v[1]:v[2]}</h3><p><a href="#courses" data-cat="${k}">${D.filter(c=>c.c==k).length} ${t("courses")} →</a></p></div>`).join("")}</div><p class="note" style="margin-top:16px">${t("rev2")}</p>`},
+courses(){const l=D.filter(c=>c.pub&&(S.cat=="all"||c.c==S.cat));return `<h1>${t("courses")}</h1><div class="chips"><button data-cat="all" class="${S.cat=="all"?"on":""}">${t("all")}</button>${Object.entries(C).map(([k,v])=>`<button data-cat="${k}" class="${S.cat==k?"on":""}">${v[0]} ${S.lang=="en"?v[1]:v[2]}</button>`).join("")}</div><div class="grid" style="margin-top:12px">${l.map(card).join("")}</div>`},
+media(){const v=[["Handwashing in 6 steps","Matakan wanke hannu 6","6:10"],["Oral rehydration at home","Ruwan gishiri da sukari a gida","8:45"],["Safe infant positioning","Yadda ake rike jariri lafiya","5:20"]];
+const a=[["Eating well in pregnancy","Cin abinci lokacin ciki","12:00"],["Understanding blood sugar","Fahimtar sukarin jini","9:30"],["Nursing ethics review","Sake duba da’ar aikin jinya","15:10"]];
+const f=(x,i)=>`<div class="card"><div class="play">${i?"🎧":"▶"}</div><h3>${S.lang=="en"?x[0]:x[1]}</h3><p>${x[2]} · ${S.lang=="en"?"English":"Hausa"}/${S.lang=="en"?"Hausa":"English"}</p></div>`;
+return `<h1>${t("media")}</h1><h2>${t("video")}</h2><div class="grid">${v.map(x=>f(x,0)).join("")}</div><h2>${t("audio")}</h2><div class="grid">${a.map(x=>f(x,1)).join("")}</div><p class="note" style="margin-top:14px">${t("rev2")}</p>`},
+assistant(){return `<h1>${t("assistant")}</h1><p class="note">${t("disc")}</p><div class="chat" id="chat" style="margin-top:10px">${S.chat.map(m=>`<div class="msg ${m[0]}">${esc(m[1])}</div>`).join("")}</div><div class="row" style="margin-top:8px"><input id="q" placeholder="${t("ask")}"><button class="pri" id="snd">${t("send")}</button></div>`},
+plans(){const P=[["Free","₦0","",S.lang=="en"?["Core courses","Hausa & English","Basic AI assistant (limited)"]:["Muhimman darussa","Hausa da Turanci","Mataimaki (iyakantacce)"],0],["Premium","₦2,500",t("month"),S.lang=="en"?["All courses & nursing exam prep","Full video & audio library","Certificates","Unlimited AI assistant"]:["Duka darussa da shirin jarrabawa","Duka bidiyo da sauti","Takardar shaida","Mataimaki mara iyaka"],1],["Premium","₦25,000",t("year"),S.lang=="en"?["Save ₦5,000 yearly","All Premium features"]:["Ajiye ₦5,000","Duk fa’idodin Na Musamman"],1]];
+return `<h1>${t("plans")}</h1><div class="grid">${P.map((p,i)=>`<div class="card ${i==1?"sw":""}"><h3>${p[0]=="Free"?t("free"):t("prem")}</h3><div class="price">${p[1]}<small style="font-size:.9rem;color:var(--m)"> ${p[2]}</small></div><ul class="f">${p[3].map(x=>`<li>${x}</li>`).join("")}</ul><button class="${p[4]?"pri":""}" data-pay="${i}">${p[4]?t("choose"):t("current")}</button></div>`).join("")}</div><p class="note" style="margin-top:14px">🔒 ${t("payn")}</p>`},
+admin(){const st=(i)=>D[i].pub?t("pub"):t("draft");return `<h1>${t("admin")}</h1><div class="stats"><div class="card stat"><b>${U.length*312}</b>${t("users")}</div><div class="card stat"><b>${D.length}</b>${t("courses")}</div><div class="card stat"><b>₦1.2M</b>${t("rev")}</div><div class="card stat"><b>${D.filter(c=>c.pub).length}</b>${t("pub")}</div></div>
+<h2>${t("courses")} <button data-add class="pri" style="float:right;padding:4px 10px;min-height:32px">+ ${t("add")}</button></h2><div class="card tw"><table><tr><th>${t("t")}</th><th>${t("plan")}</th><th>${t("status")}</th><th></th></tr>${D.map(c=>`<tr><td>${esc(S.lang=="en"?c.te:c.th)}</td><td>${c.p?t("prem"):t("free")}</td><td>${st(c.id)}</td><td><button data-tg="${c.id}">${t("toggle")}</button></td></tr>`).join("")}</table></div>
+<h2>${t("users")}</h2><div class="card tw"><table><tr><th>${t("name")}</th><th>${t("email")}</th><th>${t("plan")}</th><th>${t("role")}</th></tr>${U.map(u=>`<tr><td>${u[0]}</td><td>${u[1]}</td><td>${u[2]}</td><td>${u[3]}</td></tr>`).join("")}</table></div>`}};
+function render(){document.documentElement.lang=S.lang=="en"?"en":"ha";$("#brand").textContent=t("brand");
+const items=nav.concat(S.user&&S.user.admin?[["admin","🛠"]]:[]);
+const mk=c=>items.map(n=>c=="top"?`<a href="#${n[0]}" class="${S.view==n[0]?"on":""}">${t(n[0])}</a>`:`<a href="#${n[0]}" class="${S.view==n[0]?"on":""}"><b>${n[1]}</b>${t(n[0])}</a>`).join("");
+$("#ntop").innerHTML=mk("top");$("#nbot").innerHTML=mk("bot");$("#le").className=S.lang=="en"?"on":"";$("#lh").className=S.lang=="ha"?"on":"";
+$("#who").textContent=S.user?t("out"):t("login");$("#app").innerHTML=(V[S.view]||V.home)();
+const c=$("#chat");if(c)c.scrollTop=c.scrollHeight;window.scrollTo(0,0)}
+function route(){const h=location.hash.slice(1);S.view=V[h]?h:"home";if(S.view=="admin"&&!(S.user&&S.user.admin))S.view="home";render()}
+function modal(h){$("#mod").innerHTML=`<div class="modal"><div class="card">${h}<button id="cl" style="width:100%">${t("cancel")}</button></div></div>`;$("#cl").onclick=()=>$("#mod").innerHTML=""}
+function authForm(reg){modal(`<h3>${reg?t("reg"):t("login")}</h3>${reg?`<label>${t("name")}</label><input id="fn" autocomplete="name">`:""}<label>${t("email")}</label><input id="fe" type="email" autocomplete="email"><label>${t("pass")}</label><input id="fp" type="password" autocomplete="current-password"><button class="pri" id="go" style="width:100%;margin-bottom:8px">${reg?t("reg"):t("login")}</button><p><a href="#" id="sw">${reg?t("login"):t("haveno")}</a></p><p style="font-size:.8rem;color:var(--m)">🔒 ${t("privacy")}</p><p style="font-size:.75rem;color:var(--m)">Demo: use an email containing “admin” for the admin view.</p>`);
+$("#sw").onclick=e=>{e.preventDefault();authForm(!reg)};$("#go").onclick=()=>{const em=$("#fe").value||"learner@mail.ng";S.user={name:(reg&&$("#fn").value)||em.split("@")[0],plan:t("free"),admin:/admin/i.test(em)};$("#mod").innerHTML="";render()}}
+function reply(q){const s=q.toLowerCase();if(/diagnos|prescrib|dose|dosage|which (drug|medicine)|what (drug|medicine)|do i have|am i sick|magani|kashi|gano/.test(s))return t("refuse");
+const k=[[/hand|wash|hygien|tsafta|wanke/,["Wash hands with soap and clean water for at least 20 seconds: after the toilet, before eating and before preparing food. This helps prevent diarrhoea and many infections.","Wanke hannu da sabulu da ruwa mai tsabta na akalla dakika 20: bayan bayan gida, kafin cin abinci da kafin girki. Wannan yana hana gudawa da cututtuka da dama."]],
+[/pregnan|antenatal|ciki|haihuwa/,["Attend antenatal clinic early and regularly. Seek care immediately for severe headache, bleeding, swelling of face or hands, or reduced baby movement.","Ka halarci asibitin kulawar ciki da wuri kuma akai-akai. Ka nemi taimako nan take idan akwai ciwon kai mai tsanani, zubar jini, kumburin fuska ko hannu, ko rashin motsin jariri."]],
+[/diabet|sugar|suga/,["Diabetes care includes balanced meals, regular activity, foot care and routine check-ups with your health worker. I can’t advise on medicines.","Kula da ciwon suga ya hada da abinci mai gina jiki, motsa jiki, kula da kafa da duba lafiya a kai a kai. Ba zan iya ba da shawarar magani ba."]],
+[/pressure|hypert|jini/,["Healthy habits for blood pressure: less salt, regular activity, a healthy weight and no smoking. Have your pressure checked regularly at a clinic.","Dabi’u masu kyau ga hawan jini: rage gishiri, motsa jiki, kiyaye nauyi da guje wa taba. Ka duba jininka a asibiti akai-akai."]],
+[/burn|cut|choke|first aid|kuna|gaggawa/,["For a minor burn, cool it under clean running water for 20 minutes and cover loosely. For serious burns, choking or heavy bleeding, get emergency help immediately.","Idan kuna karami ne, zuba ruwa mai tsabta a kai na minti 20 sannan ka rufe a hankali. Idan kuna mai tsanani, shakewa ko zubar jini mai yawa ne, nemi taimakon gaggawa nan take."]],
+[/food|nutri|diet|abinci/,["A balanced plate includes grains or tubers, beans or fish, vegetables and fruit. Exclusive breastfeeding is recommended for the first six months.","Abinci mai gina jiki ya hada da hatsi ko doya, wake ko kifi, kayan lambu da ’ya’yan itace. Ana shawarar shayarwa zalla na wata shida na farko."]]];
+for(const[r,a]of k)if(r.test(s))return a[S.lang=="en"?0:1];return t("gen")}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-cat],[data-open],[data-pay],[data-tg],[data-add],#snd");if(!a)return;
+if(a.dataset.cat){S.cat=a.dataset.cat;if(location.hash!="#courses")location.hash="courses";else render()}
+else if(a.dataset.open){const c=D[a.dataset.open];if(c.p&&!(S.user&&S.user.plan==t("prem")))location.hash="plans";else modal(`<h3>${S.lang=="en"?c.te:c.th}</h3><p>${S.lang=="en"?c.de:c.dh}</p><p>▶ ${c.n} ${t("lessons")}</p>`)}
+else if(a.dataset.pay!==undefined){if(a.dataset.pay==0)return;if(!S.user)return authForm(0);modal(`<h3>${t("prem")}</h3><div class="price">${a.dataset.pay==1?"₦2,500":"₦25,000"}</div><p style="font-size:.88rem;color:var(--m)">${t("payn")}</p><button class="pri" id="pp" style="width:100%;margin-bottom:8px">🔒 ${t("pay")}</button>`);$("#pp").onclick=()=>{S.user.plan=t("prem");$("#mod").innerHTML="";render()}}
+else if(a.dataset.tg){D[a.dataset.tg].pub=D[a.dataset.tg].pub?0:1;render()}
+else if(a.dataset.add){modal(`<h3>${t("add")}</h3><label>${t("t")} (EN)</label><input id="nt"><label>${t("t")} (HA)</label><input id="nh"><button class="pri" id="sv" style="width:100%;margin-bottom:8px">OK</button>`);$("#sv").onclick=()=>{D.push({id:D.length,c:"ns",te:$("#nt").value||"New course",th:$("#nh").value||"Sabon darasi",de:"—",dh:"—",n:1,p:0,pub:0,rv:"Pending review",pr:0});$("#mod").innerHTML="";render()}}
+else if(a.id=="snd"){const i=$("#q"),q=i.value.trim();if(!q)return;S.chat.push(["u",q],["a",reply(q)]);render()}});
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.id=="q")$("#snd").click()});
+$("#le").onclick=()=>{S.lang="en";render()};$("#lh").onclick=()=>{S.lang="ha";render()};
+$("#who").onclick=()=>{if(S.user){S.user=null;location.hash="home";render()}else authForm(0)};
+window.addEventListener("hashchange",route);route();
+</script></body></html>
